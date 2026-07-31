@@ -1,0 +1,32 @@
+services:
+  milvus-adminer:
+    container_name: milvus-adminer
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: milvus-adminer:local
+    restart: unless-stopped
+    network_mode: host
+    environment:
+      APP_PORT: "3000"
+      APP_HOST: "127.0.0.1"
+      LOG_LEVEL: "info"
+      MILVUS_ADDRESS: "192.168.0.234:19530"
+      MILVUS_TOKEN: ""
+      MILVUS_USERNAME: ""
+      MILVUS_PASSWORD: ""
+      MILVUS_SSL: "false"
+      MILVUS_TIMEOUT_MS: "10000"
+      EMBEDDING_BASE_URL: "http://192.168.0.170:8001/v1"
+      EMBEDDING_API_KEY: ""
+      EMBEDDING_MODEL: "../chat_model/Qwen3-Embedding-4B-Q8_0.gguf"
+      EMBEDDING_TIMEOUT_MS: "30000"
+      RERANK_BASE_URL: "http://192.168.0.170:8003/v1"
+      RERANK_API_KEY: ""
+      RERANK_MODEL: "../chat_model/bge-reranker-v2-m3-Q8_0.gguf"
+      RERANK_TIMEOUT_MS: "30000"
+      QUERY_MAX_LIMIT: "1000"
+      VECTOR_MAX_TOP_K: "100"
+    security_opt:
+      - no-new-privileges:true
+    init: true

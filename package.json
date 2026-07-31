@@ -1,0 +1,24 @@
+{
+  "name": "milvus-adminer",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n server,web -c blue,green \"npm run dev -w @milvus-adminer/server\" \"npm run dev -w @milvus-adminer/web\"",
+    "build": "npm run build -w @milvus-adminer/shared && npm run build -w @milvus-adminer/web && npm run build -w @milvus-adminer/server",
+    "test": "npm run build -w @milvus-adminer/shared && npm run test -w @milvus-adminer/server && npm run test -w @milvus-adminer/web",
+    "typecheck": "npm run build -w @milvus-adminer/shared && npm run typecheck -w @milvus-adminer/server && npm run typecheck -w @milvus-adminer/web",
+    "start": "npm run start -w @milvus-adminer/server"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.0",
+    "typescript": "^5.9.0"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}
